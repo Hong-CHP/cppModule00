@@ -6,7 +6,7 @@
 /*   By: hporta-c <hporta-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 15:43:27 by hporta-c          #+#    #+#             */
-/*   Updated: 2025/10/21 15:23:34 by hporta-c         ###   ########.fr       */
+/*   Updated: 2025/10/29 13:45:34 by hporta-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ class PhoneBook
 		static int totalContacts;
 	public:
 		int addContact();
-		void searchContact();
+		int searchContact();
 	public:
 		static int getIndex() {return (index);}
 };

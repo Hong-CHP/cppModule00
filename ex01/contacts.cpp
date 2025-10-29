@@ -6,7 +6,7 @@
 /*   By: hporta-c <hporta-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 10:18:53 by hporta-c          #+#    #+#             */
-/*   Updated: 2025/10/21 15:22:04 by hporta-c         ###   ########.fr       */
+/*   Updated: 2025/10/29 13:49:30 by hporta-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	Contact::displayDetail(int id)
 	std::cout << std::endl;
 }
 
-void	PhoneBook::searchContact()
+int	PhoneBook::searchContact()
 {
 	int id;
 	
@@ -61,11 +61,17 @@ void	PhoneBook::searchContact()
 	{
 		std::cin.clear();
 		std::cin.ignore(10000, '\n');
+		if (totalContacts == 0)
+		{
+			std::cout << "This phonebook contains 0 contact, please enter a contact before searching..." << std::endl;
+			return (0);
+		}
 		std::cout << "Entre a valid contact for more informations... : ";
 		std::cin >> id;
 	}
 	std::cin.ignore(10000, '\n');
 	contacts[id].displayDetail(id);
+	return (1);
 }
 
 int	Contact::setContact()
@@ -78,13 +84,13 @@ int	Contact::setContact()
 	if (!get_name(lastname, "last name"))
 		return (0);
 	std::cout << "Nickname: ";
-	if (!get_name(nickname, "nickname"))
+	if (!no_empty_content(nickname, "nickname"))
 		return (0);
 	std::cout << "Phone number: ";
 	if (!get_phone(phoneNumber, "phone number"))
 		return (0);
 	std::cout << "Darkest secret: ";
-	if (!get_name(darkSecret, "darkest secret"))
+	if (!no_empty_content(darkSecret, "darkest secret"))
 		return (0);
 	return (1);
 }
